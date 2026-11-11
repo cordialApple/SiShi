@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sishi"
+version = "0.1.0"
+description = "Fuzzy Han character retrieval from typed visual proxies and spatial relations"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = ["numpy>=2,<3"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18,<2",
+    "pytest>=8.4,<10",
+    "pytest-cov>=7,<8",
+    "ruff>=0.13,<1",
+]
+experiment = [
+    "matplotlib>=3.10,<4",
+    "pillow>=11,<13",
+    "torch>=2.8,<3",
+]
+tracking = [
+    "mlflow>=3.0,<4",
+    "safetensors>=0.6,<1",
+    "huggingface-hub>=0.34,<2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sishi"]
+
+[tool.uv]
+cache-dir = ".cache/uv"
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["sishi"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]
+
+[tool.mypy]
+files = ["src", "tests"]
+python_version = "3.12"
+strict = true
+untyped_calls_exclude = ["torch"]
