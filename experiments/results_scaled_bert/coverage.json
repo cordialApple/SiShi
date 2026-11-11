@@ -1,0 +1,276 @@
+{
+ "rule": "covered pool = benchmark candidates whose own character is a single-character BERT token; covered query = target in covered pool and every clue glyph has a token",
+ "candidates_before": 4000,
+ "candidates_after": 2914,
+ "chance_hit1_covered": 0.00034317089910775565,
+ "split_sizes_before": {
+  "train": 2427,
+  "validation": 346,
+  "test_target": 694,
+  "family": 533
+ },
+ "split_sizes_after": {
+  "train": 1781,
+  "validation": 241,
+  "test_target": 507,
+  "family": 385
+ },
+ "slices": {
+  "train": {
+   "queries_before": 13015,
+   "queries_after": 5919,
+   "targets_before": 2427,
+   "targets_after": 1678,
+   "dropped_by_reason": {
+    "clue_only": 3674,
+    "target_and_clue": 1244,
+    "target_only": 2178
+   }
+  },
+  "seen_target_new_edge": {
+   "queries_before": 1431,
+   "queries_after": 598,
+   "targets_before": 1128,
+   "targets_after": 528,
+   "dropped_by_reason": {
+    "clue_only": 461,
+    "target_and_clue": 171,
+    "target_only": 201
+   }
+  },
+  "validation": {
+   "queries_before": 944,
+   "queries_after": 349,
+   "targets_before": 198,
+   "targets_after": 118,
+   "dropped_by_reason": {
+    "clue_only": 300,
+    "target_and_clue": 125,
+    "target_only": 170
+   }
+  },
+  "new_target_canonical": {
+   "queries_before": 398,
+   "queries_after": 146,
+   "targets_before": 398,
+   "targets_after": 146,
+   "dropped_by_reason": {
+    "clue_only": 142,
+    "target_and_clue": 43,
+    "target_only": 67
+   }
+  },
+  "new_target_proxy": {
+   "queries_before": 1510,
+   "queries_after": 579,
+   "targets_before": 399,
+   "targets_after": 265,
+   "dropped_by_reason": {
+    "clue_only": 518,
+    "target_and_clue": 176,
+    "target_only": 237
+   }
+  },
+  "new_family_canonical": {
+   "queries_before": 498,
+   "queries_after": 145,
+   "targets_before": 498,
+   "targets_after": 145,
+   "dropped_by_reason": {
+    "clue_only": 209,
+    "target_and_clue": 101,
+    "target_only": 43
+   }
+  },
+  "new_family_proxy": {
+   "queries_before": 1681,
+   "queries_after": 616,
+   "targets_before": 498,
+   "targets_after": 307,
+   "dropped_by_reason": {
+    "clue_only": 580,
+    "target_and_clue": 241,
+    "target_only": 244
+   }
+  },
+  "new_target_proxy_font": {
+   "queries_before": 1510,
+   "queries_after": 579,
+   "targets_before": 399,
+   "targets_after": 265,
+   "dropped_by_reason": {
+    "clue_only": 518,
+    "target_and_clue": 176,
+    "target_only": 237
+   }
+  },
+  "new_family_canonical_strict": {
+   "queries_before": 224,
+   "queries_after": 17,
+   "targets_before": 224,
+   "targets_after": 17,
+   "dropped_by_reason": {}
+  },
+  "new_family_proxy_strict": {
+   "queries_before": 805,
+   "queries_after": 221,
+   "targets_before": 224,
+   "targets_after": 126,
+   "dropped_by_reason": {}
+  }
+ },
+ "components_without_token": 254,
+ "covered_candidates_with_uncovered_component": 1441,
+ "lost_components_top": [
+  {
+   "glyph": "氵",
+   "candidates_containing": 246,
+   "evaluation_queries_dropped_as_clue": 238
+  },
+  {
+   "glyph": "扌",
+   "candidates_containing": 185,
+   "evaluation_queries_dropped_as_clue": 163
+  },
+  {
+   "glyph": "亻",
+   "candidates_containing": 144,
+   "evaluation_queries_dropped_as_clue": 149
+  },
+  {
+   "glyph": "钅",
+   "candidates_containing": 118,
+   "evaluation_queries_dropped_as_clue": 157
+  },
+  {
+   "glyph": "阝",
+   "candidates_containing": 96,
+   "evaluation_queries_dropped_as_clue": 125
+  },
+  {
+   "glyph": "讠",
+   "candidates_containing": 85,
+   "evaluation_queries_dropped_as_clue": 71
+  },
+  {
+   "glyph": "忄",
+   "candidates_containing": 82,
+   "evaluation_queries_dropped_as_clue": 196
+  },
+  {
+   "glyph": "纟",
+   "candidates_containing": 81,
+   "evaluation_queries_dropped_as_clue": 71
+  },
+  {
+   "glyph": "⺮",
+   "candidates_containing": 79,
+   "evaluation_queries_dropped_as_clue": 6
+  },
+  {
+   "glyph": "釒",
+   "candidates_containing": 69,
+   "evaluation_queries_dropped_as_clue": 184
+  },
+  {
+   "glyph": "糹",
+   "candidates_containing": 57,
+   "evaluation_queries_dropped_as_clue": 64
+  },
+  {
+   "glyph": "犭",
+   "candidates_containing": 46,
+   "evaluation_queries_dropped_as_clue": 114
+  },
+  {
+   "glyph": "刂",
+   "candidates_containing": 43,
+   "evaluation_queries_dropped_as_clue": 55
+  },
+  {
+   "glyph": "隹",
+   "candidates_containing": 35,
+   "evaluation_queries_dropped_as_clue": 37
+  },
+  {
+   "glyph": "宀",
+   "candidates_containing": 32,
+   "evaluation_queries_dropped_as_clue": 23
+  },
+  {
+   "glyph": "衤",
+   "candidates_containing": 32,
+   "evaluation_queries_dropped_as_clue": 32
+  },
+  {
+   "glyph": "礻",
+   "candidates_containing": 25,
+   "evaluation_queries_dropped_as_clue": 31
+  },
+  {
+   "glyph": "飠",
+   "candidates_containing": 24,
+   "evaluation_queries_dropped_as_clue": 33
+  },
+  {
+   "glyph": "攵",
+   "candidates_containing": 20,
+   "evaluation_queries_dropped_as_clue": 5
+  },
+  {
+   "glyph": "饣",
+   "candidates_containing": 19,
+   "evaluation_queries_dropped_as_clue": 12
+  },
+  {
+   "glyph": "彳",
+   "candidates_containing": 18,
+   "evaluation_queries_dropped_as_clue": 22
+  },
+  {
+   "glyph": "髟",
+   "candidates_containing": 14,
+   "evaluation_queries_dropped_as_clue": 0
+  },
+  {
+   "glyph": "殳",
+   "candidates_containing": 12,
+   "evaluation_queries_dropped_as_clue": 20
+  },
+  {
+   "glyph": "冫",
+   "candidates_containing": 11,
+   "evaluation_queries_dropped_as_clue": 9
+  },
+  {
+   "glyph": "夋",
+   "candidates_containing": 11,
+   "evaluation_queries_dropped_as_clue": 26
+  },
+  {
+   "glyph": "咅",
+   "candidates_containing": 10,
+   "evaluation_queries_dropped_as_clue": 20
+  },
+  {
+   "glyph": "昜",
+   "candidates_containing": 10,
+   "evaluation_queries_dropped_as_clue": 12
+  },
+  {
+   "glyph": "乚",
+   "candidates_containing": 9,
+   "evaluation_queries_dropped_as_clue": 6
+  },
+  {
+   "glyph": "彡",
+   "candidates_containing": 9,
+   "evaluation_queries_dropped_as_clue": 4
+  },
+  {
+   "glyph": "夌",
+   "candidates_containing": 8,
+   "evaluation_queries_dropped_as_clue": 16
+  }
+ ]
+}

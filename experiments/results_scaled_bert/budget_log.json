@@ -1,0 +1,251 @@
+{
+ "rule": "strategist budget correction: cnn_pixels_covered was capped at 27 epochs while bert_frozen could use 60; rerun all trained variants at a shared cap of 60; if CNN validation MRR still rising at 60 in a majority of seeds (selected epoch in the last 10% of the cap), rerun all at 120. Caps chosen from validation curves only; no test slice consulted.",
+ "caps": [
+  {
+   "matched_epoch_cap": null,
+   "cnn_epochs": 27,
+   "bert_epochs": 60,
+   "status": "superseded: CNN capped at 27, BERT at 60 (unequal budget)",
+   "code_sha256": "fe7ff065fa530bd678ffa0a9424cb7ebbe4156ada0436225ae39080d1ddfc248",
+   "mlflow_parent_run_id": "39aa822d5f2247348b8ab120030e52c2",
+   "runs": {
+    "cnn_pixels_covered-7": {
+     "selected_epoch": 25,
+     "selected_validation_mrr": 0.21650760116959225,
+     "final_validation_mrr": 0.2123579014439576,
+     "final_loss": 2.3115786120867
+    },
+    "cnn_pixels_covered-19": {
+     "selected_epoch": 27,
+     "selected_validation_mrr": 0.36075609565600214,
+     "final_validation_mrr": 0.36075609565600214,
+     "final_loss": 1.9810069335395166
+    },
+    "cnn_pixels_covered-43": {
+     "selected_epoch": 25,
+     "selected_validation_mrr": 0.3634702755535561,
+     "final_validation_mrr": 0.35653916554905035,
+     "final_loss": 1.917781941853256
+    },
+    "bert_frozen-7": {
+     "selected_epoch": 30,
+     "selected_validation_mrr": 0.026920264534534936,
+     "final_validation_mrr": 0.015567860544499991,
+     "final_loss": 0.2677761763006998
+    },
+    "bert_frozen-19": {
+     "selected_epoch": 17,
+     "selected_validation_mrr": 0.017682016682027464,
+     "final_validation_mrr": 0.00810795217547896,
+     "final_loss": 0.2643980228089263
+    },
+    "bert_frozen-43": {
+     "selected_epoch": 8,
+     "selected_validation_mrr": 0.01404989205518957,
+     "final_validation_mrr": 0.005962262917941272,
+     "final_loss": 0.3002802079181893
+    },
+    "bert_shuffled-7": {
+     "selected_epoch": 17,
+     "selected_validation_mrr": 0.0070151023300502454,
+     "final_validation_mrr": 0.003146095048512881,
+     "final_loss": 0.33218513637363234
+    },
+    "bert_shuffled-19": {
+     "selected_epoch": 12,
+     "selected_validation_mrr": 0.009304661239420834,
+     "final_validation_mrr": 0.004931012324373735,
+     "final_loss": 0.32307833816316767
+    },
+    "bert_shuffled-43": {
+     "selected_epoch": 18,
+     "selected_validation_mrr": 0.004601096537578676,
+     "final_validation_mrr": 0.0018384194544864593,
+     "final_loss": 0.32977737947822644
+    },
+    "bert_random-7": {
+     "selected_epoch": 23,
+     "selected_validation_mrr": 0.004575735062932853,
+     "final_validation_mrr": 0.002893769064745883,
+     "final_loss": 0.27942616248940433
+    },
+    "bert_random-19": {
+     "selected_epoch": 0,
+     "selected_validation_mrr": 0.007826273396009237,
+     "final_validation_mrr": 0.0015704938894348373,
+     "final_loss": 0.29789637800788815
+    },
+    "bert_random-43": {
+     "selected_epoch": 12,
+     "selected_validation_mrr": 0.013815609023539942,
+     "final_validation_mrr": 0.0032932477469784062,
+     "final_loss": 0.27992670465852987
+    }
+   }
+  },
+  {
+   "matched_epoch_cap": 60,
+   "cnn_epochs": 60,
+   "bert_epochs": 60,
+   "status": "superseded: CNN selected epoch 59 in all 3 seeds (still rising)",
+   "code_sha256": "6e5ccc99649578a3209822c3c9b43b1db88d71214efe2ca938470553e1f9a329",
+   "mlflow_parent_run_id": "1d2785a915114bf09de17e55c0fa11eb",
+   "runs": {
+    "cnn_pixels_covered-7": {
+     "selected_epoch": 59,
+     "selected_validation_mrr": 0.7295255436224409,
+     "final_validation_mrr": 0.6962080199398047,
+     "final_loss": 1.08626295773438
+    },
+    "cnn_pixels_covered-19": {
+     "selected_epoch": 59,
+     "selected_validation_mrr": 0.6984159107293227,
+     "final_validation_mrr": 0.6626419983649372,
+     "final_loss": 0.972377574047057
+    },
+    "cnn_pixels_covered-43": {
+     "selected_epoch": 59,
+     "selected_validation_mrr": 0.7503742614257689,
+     "final_validation_mrr": 0.6744479754045333,
+     "final_loss": 0.8648971730258179
+    },
+    "bert_frozen-7": {
+     "selected_epoch": 30,
+     "selected_validation_mrr": 0.026920264534534936,
+     "final_validation_mrr": 0.015567860544499991,
+     "final_loss": 0.2677761763006998
+    },
+    "bert_frozen-19": {
+     "selected_epoch": 17,
+     "selected_validation_mrr": 0.017682016682027464,
+     "final_validation_mrr": 0.00810795217547896,
+     "final_loss": 0.2643980228089263
+    },
+    "bert_frozen-43": {
+     "selected_epoch": 8,
+     "selected_validation_mrr": 0.01404989205518957,
+     "final_validation_mrr": 0.005962262917941272,
+     "final_loss": 0.3002802079181893
+    },
+    "bert_shuffled-7": {
+     "selected_epoch": 17,
+     "selected_validation_mrr": 0.0070151023300502454,
+     "final_validation_mrr": 0.003146095048512881,
+     "final_loss": 0.33218513637363234
+    },
+    "bert_shuffled-19": {
+     "selected_epoch": 12,
+     "selected_validation_mrr": 0.009304661239420834,
+     "final_validation_mrr": 0.004931012324373735,
+     "final_loss": 0.32307833816316767
+    },
+    "bert_shuffled-43": {
+     "selected_epoch": 18,
+     "selected_validation_mrr": 0.004601096537578676,
+     "final_validation_mrr": 0.0018384194544864593,
+     "final_loss": 0.32977737947822644
+    },
+    "bert_random-7": {
+     "selected_epoch": 23,
+     "selected_validation_mrr": 0.004575735062932853,
+     "final_validation_mrr": 0.002893769064745883,
+     "final_loss": 0.27942616248940433
+    },
+    "bert_random-19": {
+     "selected_epoch": 0,
+     "selected_validation_mrr": 0.007826273396009237,
+     "final_validation_mrr": 0.0015704938894348373,
+     "final_loss": 0.29789637800788815
+    },
+    "bert_random-43": {
+     "selected_epoch": 12,
+     "selected_validation_mrr": 0.013815609023539942,
+     "final_validation_mrr": 0.0032932477469784062,
+     "final_loss": 0.27992670465852987
+    }
+   }
+  },
+  {
+   "matched_epoch_cap": 120,
+   "cnn_epochs": 120,
+   "bert_epochs": 120,
+   "status": "final",
+   "code_sha256": "6e5ccc99649578a3209822c3c9b43b1db88d71214efe2ca938470553e1f9a329",
+   "mlflow_parent_run_id": "16e1fc6fe38a4153b70826461860a6e6",
+   "runs": {
+    "cnn_pixels_covered-7": {
+     "selected_epoch": 108,
+     "selected_validation_mrr": 0.8085849637695025,
+     "final_validation_mrr": 0.7712200041661927,
+     "final_loss": 0.7509944631977246
+    },
+    "cnn_pixels_covered-19": {
+     "selected_epoch": 115,
+     "selected_validation_mrr": 0.7889055025369963,
+     "final_validation_mrr": 0.7385583785361038,
+     "final_loss": 0.5978378280531537
+    },
+    "cnn_pixels_covered-43": {
+     "selected_epoch": 119,
+     "selected_validation_mrr": 0.8305398411415604,
+     "final_validation_mrr": 0.7952659526083594,
+     "final_loss": 0.5177424997569621
+    },
+    "bert_frozen-7": {
+     "selected_epoch": 30,
+     "selected_validation_mrr": 0.026920264534534936,
+     "final_validation_mrr": 0.01588517023157591,
+     "final_loss": 0.19826055108030657
+    },
+    "bert_frozen-19": {
+     "selected_epoch": 17,
+     "selected_validation_mrr": 0.017682016682027464,
+     "final_validation_mrr": 0.005932364253790892,
+     "final_loss": 0.201481878601391
+    },
+    "bert_frozen-43": {
+     "selected_epoch": 8,
+     "selected_validation_mrr": 0.01404989205518957,
+     "final_validation_mrr": 0.004279776478587489,
+     "final_loss": 0.21832936071205591
+    },
+    "bert_shuffled-7": {
+     "selected_epoch": 17,
+     "selected_validation_mrr": 0.0070151023300502454,
+     "final_validation_mrr": 0.003715408615587336,
+     "final_loss": 0.23480173487743025
+    },
+    "bert_shuffled-19": {
+     "selected_epoch": 12,
+     "selected_validation_mrr": 0.009304661239420834,
+     "final_validation_mrr": 0.0032226289750402677,
+     "final_loss": 0.23824344672581135
+    },
+    "bert_shuffled-43": {
+     "selected_epoch": 18,
+     "selected_validation_mrr": 0.004601096537578676,
+     "final_validation_mrr": 0.0016385136145433367,
+     "final_loss": 0.24105483007543815
+    },
+    "bert_random-7": {
+     "selected_epoch": 23,
+     "selected_validation_mrr": 0.004575735062932853,
+     "final_validation_mrr": 0.0038094793666257547,
+     "final_loss": 0.22559074368966675
+    },
+    "bert_random-19": {
+     "selected_epoch": 0,
+     "selected_validation_mrr": 0.007826273396009237,
+     "final_validation_mrr": 0.0019267344231532833,
+     "final_loss": 0.2243597321231173
+    },
+    "bert_random-43": {
+     "selected_epoch": 12,
+     "selected_validation_mrr": 0.013815609023539942,
+     "final_validation_mrr": 0.006271032641797574,
+     "final_loss": 0.2094249879665362
+    }
+   }
+  }
+ ]
+}
