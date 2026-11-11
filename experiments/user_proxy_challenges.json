@@ -1,0 +1,15 @@
+{
+  "provenance": "User-confirmed intended targets from conversation, 2026-09-21. LLM responses are user-supplied anecdotes, not independently replicated benchmark runs.",
+  "protocol": "Post-training challenge; no retraining or model selection on these results.",
+  "queries": [
+    {"id": "original-beautiful-work", "target": "差", "inputs": [["美", "top"], ["工", "bottom"]], "status": "Known diagnostic query; target seen in retrieval training"},
+    {"id": "new-big-heart", "target": "态", "inputs": [["大", "top"], ["心", "bottom"]], "status": "New post-training query; target absent from supervised retrieval training/validation"},
+    {"id": "canonical-tai-heart", "target": "态", "inputs": [["太", "top"], ["心", "bottom"]], "status": "Canonical sanity control, not fuzzy evidence"},
+    {"id": "down-heart", "target": "忑", "inputs": [["下", "top"], ["心", "bottom"]], "status": "User-confirmed exact-component control"},
+    {"id": "me-symbol-sky", "target": "唉", "inputs": [["么", "top"], ["Ⅱ", "left"], ["天", "bottom"]], "status": "User-confirmed three-clue proxy; preserve Roman numeral two U+2161 exactly"},
+    {"id": "moon-mei", "target": "股", "inputs": [["月", "left"], ["没", "right"]], "status": "User-confirmed whole-character proxy for target region"},
+    {"id": "approved-sit", "target": "坐", "inputs": [["人", "top_left"], ["人", "top_right"], ["土", "bottom"]], "luna_sample": 8, "status": "User-approved with explicit top-left/top-right correction; diagonal direction support required"},
+    {"id": "approved-table", "target": "桌", "inputs": [["日", "top"], ["木", "bottom"]], "luna_sample": 5, "status": "User-approved after removing top 卜 clue"},
+    {"id": "approved-center", "target": "央", "inputs": [["口", "top"], ["大", "bottom"]], "luna_sample": 1, "status": "User-approved as proposed"}
+  ]
+}
