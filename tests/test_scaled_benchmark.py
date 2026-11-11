@@ -102,12 +102,13 @@ def test_split_invariants() -> None:
         for row in training
         if row["kind"] == "proxy"
     }
+    trainPairs = {(t, s) for t, s, _ in trainEdges}
     trainSignatures = {signature(row) for row in training}
     assert grouped["seen_target_new_edge"]
     for row in grouped["seen_target_new_edge"]:
         direction = next(d for g, d in row["inputs"] if g == row["sibling"])
         assert (row["target"], row["sibling"], direction) not in trainEdges
-        assert (row["target"], row["sibling"]) not in {(t, s) for t, s, _ in trainEdges}
+        assert (row["target"], row["sibling"]) not in trainPairs
         assert row["target"] in splits["train"]
     trainSlots = {slot for target in splits["train"] for slot in targets[target]}
     trainGlyphs = {glyph for row in training for glyph, _ in row["inputs"]}
@@ -200,8 +201,9 @@ def test_consistent_candidates_expand_sibling_clues_only() -> None:
     assert consistentCandidates({"inputs": [["A", "top"]]}, targets, index) == set()
     bench = benchmark()
     synthetic = syntheticTargets()
+    syntheticIndex = indexSlots(synthetic)
     for row in bench["queries"]:
-        assert row["target"] in consistentCandidates(row, synthetic, indexSlots(synthetic))
+        assert row["target"] in consistentCandidates(row, synthetic, syntheticIndex)
 
 
 def test_mixed_negatives_match_pilot_selection() -> None:
