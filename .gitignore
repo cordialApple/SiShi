@@ -17,3 +17,4 @@ htmlcov/
 notebooks/.ipynb_checkpoints/
 experiments/.ipynb_checkpoints/
 experiments/results/*.pt
+experiments/results_scaled_bert/superseded_*/
