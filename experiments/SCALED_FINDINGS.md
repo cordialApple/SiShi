@@ -131,3 +131,5 @@ Environment: Python 3.14.0, PyTorch 2.14.0+cpu, MLflow 3.16.1. The MLflow experi
 - [manifest.json](results_scaled/manifest.json): config, tuning log, counts, exclusions, ambiguity, environment, timings and code hashes.
 - `results_scaled/runs/{variant}-{seed}.json`: training history, plus per-query rank and top-10.
 - Code: [scaled_benchmark.py](scaled_benchmark.py). Tests: `tests/test_scaled_benchmark.py`.
+
+`code_sha256` in the manifest and run files matches `scaled_benchmark.py` at commit `6ee65be`, the code that produced these results. A later refactor (helper reuse, hoisted lookups) changed the file hash only: a rebuilt `benchmark.json` and a 3-epoch, 4-variant, seed-7 run (losses, validation metrics, per-query ranks and top-10) were byte-identical before and after. The full sweep was not rerun on the refactored code.

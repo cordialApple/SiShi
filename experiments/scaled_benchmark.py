@@ -61,6 +61,10 @@ def writeJson(path: Path, value: Any) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def readJson(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def loadDictionary(path: Path) -> list[Json]:
     with path.open(encoding="utf-8") as handle:
         return [json.loads(line) for line in handle if line.strip()]
@@ -143,9 +147,10 @@ def chooseFamilies(
             if not members or len(covered) >= goal:
                 continue
             slot = members.pop()
-            if len(covered | set(index[slot])) <= ceiling:
+            merged = covered | set(index[slot])
+            if len(merged) <= ceiling:
                 chosen.append(slot)
-                covered |= set(index[slot])
+                covered = merged
     return sorted(chosen)
 
 
@@ -319,6 +324,7 @@ def buildBenchmark(
         row["id"] = f"{row['slice']}-{counters[row['slice']]:05d}"
         counters[row["slice"]] += 1
     familyCounts = {slot: len(index[slot]) for slot in families}
+    familySet = set(families)
     familyGlyphs = {glyph for glyph, _ in families}
     exposed = familyGlyphs & (trainInputs | train)
     familyExposure = {
@@ -328,7 +334,7 @@ def buildBenchmark(
     }
     for row in kept:
         if row["slice"].startswith("new_family"):
-            held = [slot for slot in targets[row["target"]] if slot in set(families)]
+            held = [slot for slot in targets[row["target"]] if slot in familySet]
             row["strict_family"] = all(glyph not in exposed for glyph, _ in held)
     split = {target: name for name, members in splits.items() for target in members}
     return {
@@ -406,11 +412,12 @@ def targetMeans(runs: list[Json], slice: str, metric: str) -> dict[str, float]:
 
 def computeEffects(runs: list[Json]) -> Json:
     effects: Json = {}
+    byVariant = {variant: [r for r in runs if r["variant"] == variant] for variant in VARIANTS}
     for left, right in CONTRASTS:
         for slice in REPORTED:
             for metric in ("mrr", "hit1"):
-                a = targetMeans([r for r in runs if r["variant"] == left], slice, metric)
-                b = targetMeans([r for r in runs if r["variant"] == right], slice, metric)
+                a = targetMeans(byVariant[left], slice, metric)
+                b = targetMeans(byVariant[right], slice, metric)
                 keys = sorted(a.keys() & b.keys())
                 differences = np.array([a[key] - b[key] for key in keys])
                 effects[f"{left}_minus_{right}:{slice}:{metric}"] = pairedBootstrap(differences)
@@ -579,6 +586,8 @@ def trainRun(
             model.train()
             started = time.perf_counter()
             order = torch.randperm(len(rows), generator=orderGenerator)
+            mining = variant == "hard" and epoch > config["hard_warmup_epochs"]
+            hardCount = round(config["negatives"] * config["hard_fraction"]) if mining else 0
             losses = []
             for start in range(0, len(rows), config["batch_size"]):
                 batch = order[start : start + config["batch_size"]]
@@ -586,8 +595,6 @@ def trainRun(
                 queries = model.encodeQuery(features, pairs[batch])
                 vectors = model.encodeCandidate(features[candidateLocal], candidateIds)
                 logits = queries @ vectors.T / config["temperature"]
-                mining = variant == "hard" and epoch > config["hard_warmup_epochs"]
-                hardCount = round(config["negatives"] * config["hard_fraction"]) if mining else 0
                 negatives = selectMixedNegatives(
                     logits, allowed[batch], config["negatives"], hardCount, negativeGenerator
                 )
@@ -628,23 +635,19 @@ def evaluateSlices(
     model: "Retriever", benchmark: Json, images: list["Tensor"], glyphIndex: dict[str, int]
 ) -> dict[str, list[Json]]:
     grouped = queriesBySlice(benchmark)
+    candidates = benchmark["candidates"]
     results = {
         name: scoreRows(
             model,
             images[2] if name.endswith("_font") else images[0],
             glyphIndex,
-            benchmark["candidates"],
+            candidates,
             grouped[name],
         )
         for name in ("validation", *SLICES)
     }
     results["new_target_proxy_shuffled"] = scoreRows(
-        model,
-        images[0],
-        glyphIndex,
-        benchmark["candidates"],
-        grouped["new_target_proxy"],
-        shuffleSeed=701,
+        model, images[0], glyphIndex, candidates, grouped["new_target_proxy"], shuffleSeed=701
     )
     for name in STRICT:
         base = name.removesuffix("_strict")
@@ -736,13 +739,9 @@ def runPhase(args: argparse.Namespace) -> None:
         "checkpoint": CHECKPOINT_RULE,
     }
     (REPO / "artifacts/mlflow").mkdir(parents=True, exist_ok=True)
-    configure_tracking(
-        args.tracking_uri,
-        EXPERIMENT,
-        REPO / "artifacts/mlflow/runs",
-    )
+    configure_tracking(args.tracking_uri, EXPERIMENT, REPO / "artifacts/mlflow/runs")
     tuningPath = args.tuning_log
-    tuning = json.loads(tuningPath.read_text(encoding="utf-8")) if tuningPath.exists() else []
+    tuning = readJson(tuningPath) if tuningPath.exists() else []
     plan = (
         [(v, 7) for v in args.variants]
         if args.phase == "tune"
@@ -761,7 +760,6 @@ def runPhase(args: argparse.Namespace) -> None:
                     {**config, "variant": variant, "seed": seed, "parent": parent.info.run_id}
                 )
                 runStarted = time.perf_counter()
-
                 model, stats = trainRun(
                     benchmark, images, glyphIndex, variant, seed, config, epochLogger(variant, seed)
                 )
@@ -774,19 +772,20 @@ def runPhase(args: argparse.Namespace) -> None:
                     }
                 )
                 if args.phase == "tune":
-                    entry = {
-                        "config": config,
-                        "variant": variant,
-                        "seed": seed,
-                        "validation_mrr": stats["validation_mrr"],
-                        "selected_epoch": stats["selected_epoch"],
-                        "validation_mrr_by_epoch": [
-                            h["validation"]["mrr"] for h in stats["history"]
-                        ],
-                        "seconds": time.perf_counter() - runStarted,
-                        "mlflow_run_id": child.info.run_id,
-                    }
-                    tuning.append(entry)
+                    tuning.append(
+                        {
+                            "config": config,
+                            "variant": variant,
+                            "seed": seed,
+                            "validation_mrr": stats["validation_mrr"],
+                            "selected_epoch": stats["selected_epoch"],
+                            "validation_mrr_by_epoch": [
+                                h["validation"]["mrr"] for h in stats["history"]
+                            ],
+                            "seconds": time.perf_counter() - runStarted,
+                            "mlflow_run_id": child.info.run_id,
+                        }
+                    )
                     writeJson(tuningPath, tuning)
                     continue
                 queries = evaluateSlices(model, benchmark, images, glyphIndex)
@@ -959,10 +958,10 @@ def plotComparison(runs: list[Json], candidateCount: int) -> None:
 
 
 def reanalyze(threads: int) -> None:
-    benchmark = json.loads((OUTPUT / "benchmark.json").read_text(encoding="utf-8"))
-    manifest = json.loads((OUTPUT / "manifest.json").read_text(encoding="utf-8"))
+    benchmark = readJson(OUTPUT / "benchmark.json")
+    manifest = readJson(OUTPUT / "manifest.json")
     runs = [
-        json.loads((OUTPUT / "runs" / f"{variant}-{seed}.json").read_text(encoding="utf-8"))
+        readJson(OUTPUT / "runs" / f"{variant}-{seed}.json")
         for variant in VARIANTS
         for seed in SEEDS
     ]
