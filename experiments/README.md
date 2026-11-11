@@ -6,6 +6,8 @@ Start: [notebook](Proxy_Learning.ipynb) → [findings](FINDINGS.md) → [query h
 
 Scaled follow-up: [SCALED_FINDINGS.md](SCALED_FINDINGS.md), code `scaled_benchmark.py`, outputs `results_scaled/`. Automatic Make Me a Hanzi corpus, 4,000 candidates, held-out target and component-family slices, target-ID control. Run `python -m experiments.scaled_benchmark --phase sweep` (see file for `--phase benchmark|tune|analyze`).
 
+Pixels vs frozen BERT on the same queries and pool: [SCALED_BERT_FINDINGS.md](SCALED_BERT_FINDINGS.md), code `scaled_bert.py`, outputs `results_scaled_bert/`. Run `python -m experiments.scaled_bert --matched-epochs 120 --max-epochs 120` (final config).
+
 ## Run
 
 From repository root, PowerShell:
