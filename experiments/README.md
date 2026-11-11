@@ -4,6 +4,8 @@ Start: [notebook](Proxy_Learning.ipynb) → [findings](FINDINGS.md) → [query h
 
 24 targets, 96 candidates, small learned CNN. No FFT features. Variable-length directional proxy lists; masked mean pooling allows repeated characters and directions. This pilot exercises lengths 1–3 and four directions. Labels are authored hypotheses, not human gold.
 
+Scaled follow-up: [SCALED_FINDINGS.md](SCALED_FINDINGS.md), code `scaled_benchmark.py`, outputs `results_scaled/`. Automatic Make Me a Hanzi corpus, 4,000 candidates, held-out target and component-family slices, target-ID control. Run `python -m experiments.scaled_benchmark --phase sweep` (see file for `--phase benchmark|tune|analyze`).
+
 ## Run
 
 From repository root, PowerShell:
