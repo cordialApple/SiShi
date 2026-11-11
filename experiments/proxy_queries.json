@@ -1,0 +1,31 @@
+{
+  "source": "Author-proposed pilot hypotheses; not human-validated relevance labels",
+  "directions": ["top", "bottom", "left", "right"],
+  "targets": [
+    {"target": "差", "split": "train", "directions": ["top", "bottom"], "proxies": [["羊", "美"], ["工", "土"]]},
+    {"target": "羞", "split": "train", "directions": ["top", "bottom"], "proxies": [["羊", "美"], ["丑", "田"]]},
+    {"target": "着", "split": "train", "directions": ["top", "bottom"], "proxies": [["羊", "美"], ["目", "日"]]},
+    {"target": "姜", "split": "train", "directions": ["top", "bottom"], "proxies": [["羊", "美"], ["女", "文"]]},
+    {"target": "恙", "split": "train", "directions": ["top", "bottom"], "proxies": [["羊", "美"], ["心", "必"]]},
+    {"target": "善", "split": "train", "directions": ["top", "bottom"], "proxies": [["羊", "美"], ["口", "日"]]},
+    {"target": "杏", "split": "train", "directions": ["top", "bottom"], "proxies": [["木", "本"], ["口", "日"]]},
+    {"target": "呆", "split": "train", "directions": ["top", "bottom"], "proxies": [["口", "日"], ["木", "本"]]},
+    {"target": "吞", "split": "train", "directions": ["top", "bottom"], "proxies": [["天", "夫"], ["口", "日"]]},
+    {"target": "吴", "split": "train", "directions": ["top", "bottom"], "proxies": [["口", "日"], ["天", "夫"]]},
+    {"target": "忘", "split": "train", "directions": ["top", "bottom"], "proxies": [["亡", "方"], ["心", "必"]]},
+    {"target": "志", "split": "train", "directions": ["top", "bottom"], "proxies": [["士", "土"], ["心", "必"]]},
+    {"target": "思", "split": "train", "directions": ["top", "bottom"], "proxies": [["田", "由"], ["心", "必"]]},
+    {"target": "忠", "split": "train", "directions": ["top", "bottom"], "proxies": [["中", "申"], ["心", "必"]]},
+    {"target": "休", "split": "train", "directions": ["left", "right"], "proxies": [["人", "入"], ["木", "本"]]},
+    {"target": "体", "split": "train", "directions": ["left", "right"], "proxies": [["人", "入"], ["本", "木"]]},
+    {"target": "沐", "split": "train", "directions": ["left", "right"], "proxies": [["水", "小"], ["木", "本"]]},
+    {"target": "村", "split": "train", "directions": ["left", "right"], "proxies": [["木", "本"], ["寸", "才"]]},
+    {"target": "羔", "split": "validation", "directions": ["top", "bottom"], "proxies": [["羊", "美"], ["火", "小"]]},
+    {"target": "杰", "split": "validation", "directions": ["top", "bottom"], "proxies": [["木", "本"], ["火", "小"]]},
+    {"target": "林", "split": "validation", "directions": ["left", "right"], "proxies": [["木", "本"], ["木", "本"]]},
+    {"target": "杜", "split": "test", "directions": ["left", "right"], "proxies": [["木", "本"], ["土", "士"]]},
+    {"target": "杠", "split": "test", "directions": ["left", "right"], "proxies": [["木", "本"], ["工", "土"]]},
+    {"target": "材", "split": "test", "directions": ["left", "right"], "proxies": [["木", "本"], ["才", "寸"]]}
+  ],
+  "distractors": "美羊工土丑田目日女文心必口木本天夫亡方士由中申人入水小寸才火相箱加另未末术禾朱米来宋李呂吕品昌冒胃苗苜苦吉告合舍含念忐忑忍怒息患悠您仁什付件住休体沐村杜杠材林森炎焱尖尘早草章音意善喜幸辛辛立王玉全金主正止且自白百皿四回囚因固国园圃圆团圍"
+}

@@ -1,0 +1,3064 @@
+{
+  "status": "complete",
+  "started_utc": "2026-09-05T07:28:50.148409+00:00",
+  "code_sha256": "76d8e160ec04b79148edd69c009ad744fff9d5de61b56634b4d368bf7f973bbb",
+  "lock_sha256": "5e233623e055aa45fcd7dd846cc6ab140a461913f28d2e7d31a155f2f994499d",
+  "corpus": {
+    "source": "Author-proposed pilot hypotheses; not human-validated relevance labels",
+    "directions": [
+      "top",
+      "bottom",
+      "left",
+      "right"
+    ],
+    "targets": [
+      {
+        "target": "差",
+        "split": "train",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "羊",
+            "美"
+          ],
+          [
+            "工",
+            "土"
+          ]
+        ]
+      },
+      {
+        "target": "羞",
+        "split": "train",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "羊",
+            "美"
+          ],
+          [
+            "丑",
+            "田"
+          ]
+        ]
+      },
+      {
+        "target": "着",
+        "split": "train",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "羊",
+            "美"
+          ],
+          [
+            "目",
+            "日"
+          ]
+        ]
+      },
+      {
+        "target": "姜",
+        "split": "train",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "羊",
+            "美"
+          ],
+          [
+            "女",
+            "文"
+          ]
+        ]
+      },
+      {
+        "target": "恙",
+        "split": "train",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "羊",
+            "美"
+          ],
+          [
+            "心",
+            "必"
+          ]
+        ]
+      },
+      {
+        "target": "善",
+        "split": "train",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "羊",
+            "美"
+          ],
+          [
+            "口",
+            "日"
+          ]
+        ]
+      },
+      {
+        "target": "杏",
+        "split": "train",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "木",
+            "本"
+          ],
+          [
+            "口",
+            "日"
+          ]
+        ]
+      },
+      {
+        "target": "呆",
+        "split": "train",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "口",
+            "日"
+          ],
+          [
+            "木",
+            "本"
+          ]
+        ]
+      },
+      {
+        "target": "吞",
+        "split": "train",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "天",
+            "夫"
+          ],
+          [
+            "口",
+            "日"
+          ]
+        ]
+      },
+      {
+        "target": "吴",
+        "split": "train",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "口",
+            "日"
+          ],
+          [
+            "天",
+            "夫"
+          ]
+        ]
+      },
+      {
+        "target": "忘",
+        "split": "train",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "亡",
+            "方"
+          ],
+          [
+            "心",
+            "必"
+          ]
+        ]
+      },
+      {
+        "target": "志",
+        "split": "train",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "士",
+            "土"
+          ],
+          [
+            "心",
+            "必"
+          ]
+        ]
+      },
+      {
+        "target": "思",
+        "split": "train",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "田",
+            "由"
+          ],
+          [
+            "心",
+            "必"
+          ]
+        ]
+      },
+      {
+        "target": "忠",
+        "split": "train",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "中",
+            "申"
+          ],
+          [
+            "心",
+            "必"
+          ]
+        ]
+      },
+      {
+        "target": "休",
+        "split": "train",
+        "directions": [
+          "left",
+          "right"
+        ],
+        "proxies": [
+          [
+            "人",
+            "入"
+          ],
+          [
+            "木",
+            "本"
+          ]
+        ]
+      },
+      {
+        "target": "体",
+        "split": "train",
+        "directions": [
+          "left",
+          "right"
+        ],
+        "proxies": [
+          [
+            "人",
+            "入"
+          ],
+          [
+            "本",
+            "木"
+          ]
+        ]
+      },
+      {
+        "target": "沐",
+        "split": "train",
+        "directions": [
+          "left",
+          "right"
+        ],
+        "proxies": [
+          [
+            "水",
+            "小"
+          ],
+          [
+            "木",
+            "本"
+          ]
+        ]
+      },
+      {
+        "target": "村",
+        "split": "train",
+        "directions": [
+          "left",
+          "right"
+        ],
+        "proxies": [
+          [
+            "木",
+            "本"
+          ],
+          [
+            "寸",
+            "才"
+          ]
+        ]
+      },
+      {
+        "target": "羔",
+        "split": "validation",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "羊",
+            "美"
+          ],
+          [
+            "火",
+            "小"
+          ]
+        ]
+      },
+      {
+        "target": "杰",
+        "split": "validation",
+        "directions": [
+          "top",
+          "bottom"
+        ],
+        "proxies": [
+          [
+            "木",
+            "本"
+          ],
+          [
+            "火",
+            "小"
+          ]
+        ]
+      },
+      {
+        "target": "林",
+        "split": "validation",
+        "directions": [
+          "left",
+          "right"
+        ],
+        "proxies": [
+          [
+            "木",
+            "本"
+          ],
+          [
+            "木",
+            "本"
+          ]
+        ]
+      },
+      {
+        "target": "杜",
+        "split": "test",
+        "directions": [
+          "left",
+          "right"
+        ],
+        "proxies": [
+          [
+            "木",
+            "本"
+          ],
+          [
+            "土",
+            "士"
+          ]
+        ]
+      },
+      {
+        "target": "杠",
+        "split": "test",
+        "directions": [
+          "left",
+          "right"
+        ],
+        "proxies": [
+          [
+            "木",
+            "本"
+          ],
+          [
+            "工",
+            "土"
+          ]
+        ]
+      },
+      {
+        "target": "材",
+        "split": "test",
+        "directions": [
+          "left",
+          "right"
+        ],
+        "proxies": [
+          [
+            "木",
+            "本"
+          ],
+          [
+            "才",
+            "寸"
+          ]
+        ]
+      }
+    ],
+    "distractors": "美羊工土丑田目日女文心必口木本天夫亡方士由中申人入水小寸才火相箱加另未末术禾朱米来宋李呂吕品昌冒胃苗苜苦吉告合舍含念忐忑忍怒息患悠您仁什付件住休体沐村杜杠材林森炎焱尖尘早草章音意善喜幸辛辛立王玉全金主正止且自白百皿四回囚因固国园圃圆团圍",
+    "candidates": [
+      "差",
+      "羞",
+      "着",
+      "姜",
+      "恙",
+      "善",
+      "杏",
+      "呆",
+      "吞",
+      "吴",
+      "忘",
+      "志",
+      "思",
+      "忠",
+      "休",
+      "体",
+      "沐",
+      "村",
+      "羔",
+      "杰",
+      "林",
+      "杜",
+      "杠",
+      "材",
+      "美",
+      "羊",
+      "工",
+      "土",
+      "丑",
+      "田",
+      "目",
+      "日",
+      "女",
+      "文",
+      "心",
+      "必",
+      "口",
+      "木",
+      "本",
+      "天",
+      "夫",
+      "亡",
+      "方",
+      "士",
+      "由",
+      "中",
+      "申",
+      "人",
+      "入",
+      "水",
+      "小",
+      "寸",
+      "才",
+      "火",
+      "相",
+      "箱",
+      "加",
+      "另",
+      "未",
+      "末",
+      "术",
+      "禾",
+      "朱",
+      "米",
+      "来",
+      "宋",
+      "李",
+      "呂",
+      "吕",
+      "品",
+      "昌",
+      "冒",
+      "胃",
+      "苗",
+      "苜",
+      "苦",
+      "吉",
+      "告",
+      "合",
+      "舍",
+      "含",
+      "念",
+      "忐",
+      "忑",
+      "忍",
+      "怒",
+      "息",
+      "患",
+      "悠",
+      "您",
+      "仁",
+      "什",
+      "付",
+      "件",
+      "住",
+      "森"
+    ]
+  },
+  "records": {
+    "train": [
+      {
+        "id": "train-差-0",
+        "target": "差",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "train-差-1",
+        "target": "差",
+        "inputs": [
+          [
+            "工",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-差-2",
+        "target": "差",
+        "inputs": [
+          [
+            "土",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-差-3",
+        "target": "差",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "工",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-羞-4",
+        "target": "羞",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "train-羞-5",
+        "target": "羞",
+        "inputs": [
+          [
+            "丑",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-羞-6",
+        "target": "羞",
+        "inputs": [
+          [
+            "田",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-羞-7",
+        "target": "羞",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "丑",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-着-8",
+        "target": "着",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "train-着-9",
+        "target": "着",
+        "inputs": [
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-着-10",
+        "target": "着",
+        "inputs": [
+          [
+            "日",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-着-11",
+        "target": "着",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-姜-12",
+        "target": "姜",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "train-姜-13",
+        "target": "姜",
+        "inputs": [
+          [
+            "女",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-姜-14",
+        "target": "姜",
+        "inputs": [
+          [
+            "文",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-姜-15",
+        "target": "姜",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "女",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-恙-16",
+        "target": "恙",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "train-恙-17",
+        "target": "恙",
+        "inputs": [
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-恙-18",
+        "target": "恙",
+        "inputs": [
+          [
+            "必",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-恙-19",
+        "target": "恙",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-善-20",
+        "target": "善",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "train-善-21",
+        "target": "善",
+        "inputs": [
+          [
+            "口",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-善-22",
+        "target": "善",
+        "inputs": [
+          [
+            "日",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-善-23",
+        "target": "善",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "口",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-杏-24",
+        "target": "杏",
+        "inputs": [
+          [
+            "木",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "train-杏-25",
+        "target": "杏",
+        "inputs": [
+          [
+            "口",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-杏-26",
+        "target": "杏",
+        "inputs": [
+          [
+            "日",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-杏-27",
+        "target": "杏",
+        "inputs": [
+          [
+            "木",
+            "top"
+          ],
+          [
+            "口",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-呆-28",
+        "target": "呆",
+        "inputs": [
+          [
+            "口",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "train-呆-29",
+        "target": "呆",
+        "inputs": [
+          [
+            "木",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-呆-30",
+        "target": "呆",
+        "inputs": [
+          [
+            "本",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-呆-31",
+        "target": "呆",
+        "inputs": [
+          [
+            "口",
+            "top"
+          ],
+          [
+            "木",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-吞-32",
+        "target": "吞",
+        "inputs": [
+          [
+            "天",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "train-吞-33",
+        "target": "吞",
+        "inputs": [
+          [
+            "口",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-吞-34",
+        "target": "吞",
+        "inputs": [
+          [
+            "日",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-吞-35",
+        "target": "吞",
+        "inputs": [
+          [
+            "天",
+            "top"
+          ],
+          [
+            "口",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-吴-36",
+        "target": "吴",
+        "inputs": [
+          [
+            "口",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "train-吴-37",
+        "target": "吴",
+        "inputs": [
+          [
+            "天",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-吴-38",
+        "target": "吴",
+        "inputs": [
+          [
+            "夫",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-吴-39",
+        "target": "吴",
+        "inputs": [
+          [
+            "口",
+            "top"
+          ],
+          [
+            "天",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-忘-40",
+        "target": "忘",
+        "inputs": [
+          [
+            "亡",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "train-忘-41",
+        "target": "忘",
+        "inputs": [
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-忘-42",
+        "target": "忘",
+        "inputs": [
+          [
+            "必",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-忘-43",
+        "target": "忘",
+        "inputs": [
+          [
+            "亡",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-志-44",
+        "target": "志",
+        "inputs": [
+          [
+            "士",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "train-志-45",
+        "target": "志",
+        "inputs": [
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-志-46",
+        "target": "志",
+        "inputs": [
+          [
+            "必",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-志-47",
+        "target": "志",
+        "inputs": [
+          [
+            "士",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-思-48",
+        "target": "思",
+        "inputs": [
+          [
+            "田",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "train-思-49",
+        "target": "思",
+        "inputs": [
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-思-50",
+        "target": "思",
+        "inputs": [
+          [
+            "必",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-思-51",
+        "target": "思",
+        "inputs": [
+          [
+            "田",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-忠-52",
+        "target": "忠",
+        "inputs": [
+          [
+            "中",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "train-忠-53",
+        "target": "忠",
+        "inputs": [
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-忠-54",
+        "target": "忠",
+        "inputs": [
+          [
+            "必",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-忠-55",
+        "target": "忠",
+        "inputs": [
+          [
+            "中",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "train-休-56",
+        "target": "休",
+        "inputs": [
+          [
+            "人",
+            "left"
+          ]
+        ]
+      },
+      {
+        "id": "train-休-57",
+        "target": "休",
+        "inputs": [
+          [
+            "木",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "train-休-58",
+        "target": "休",
+        "inputs": [
+          [
+            "本",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "train-休-59",
+        "target": "休",
+        "inputs": [
+          [
+            "人",
+            "left"
+          ],
+          [
+            "木",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "train-体-60",
+        "target": "体",
+        "inputs": [
+          [
+            "人",
+            "left"
+          ]
+        ]
+      },
+      {
+        "id": "train-体-61",
+        "target": "体",
+        "inputs": [
+          [
+            "本",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "train-体-62",
+        "target": "体",
+        "inputs": [
+          [
+            "木",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "train-体-63",
+        "target": "体",
+        "inputs": [
+          [
+            "人",
+            "left"
+          ],
+          [
+            "本",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "train-沐-64",
+        "target": "沐",
+        "inputs": [
+          [
+            "水",
+            "left"
+          ]
+        ]
+      },
+      {
+        "id": "train-沐-65",
+        "target": "沐",
+        "inputs": [
+          [
+            "木",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "train-沐-66",
+        "target": "沐",
+        "inputs": [
+          [
+            "本",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "train-沐-67",
+        "target": "沐",
+        "inputs": [
+          [
+            "水",
+            "left"
+          ],
+          [
+            "木",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "train-村-68",
+        "target": "村",
+        "inputs": [
+          [
+            "木",
+            "left"
+          ]
+        ]
+      },
+      {
+        "id": "train-村-69",
+        "target": "村",
+        "inputs": [
+          [
+            "寸",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "train-村-70",
+        "target": "村",
+        "inputs": [
+          [
+            "才",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "train-村-71",
+        "target": "村",
+        "inputs": [
+          [
+            "木",
+            "left"
+          ],
+          [
+            "寸",
+            "right"
+          ]
+        ]
+      }
+    ],
+    "validation": [
+      {
+        "id": "validation-羔-0",
+        "target": "羔",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "火",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "validation-杰-1",
+        "target": "杰",
+        "inputs": [
+          [
+            "木",
+            "top"
+          ],
+          [
+            "火",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "validation-林-2",
+        "target": "林",
+        "inputs": [
+          [
+            "木",
+            "left"
+          ],
+          [
+            "木",
+            "right"
+          ]
+        ]
+      }
+    ],
+    "unseen_target": [
+      {
+        "id": "unseen_target-杜-0",
+        "target": "杜",
+        "inputs": [
+          [
+            "木",
+            "left"
+          ],
+          [
+            "土",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_target-杠-1",
+        "target": "杠",
+        "inputs": [
+          [
+            "木",
+            "left"
+          ],
+          [
+            "工",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_target-材-2",
+        "target": "材",
+        "inputs": [
+          [
+            "木",
+            "left"
+          ],
+          [
+            "才",
+            "right"
+          ]
+        ]
+      }
+    ],
+    "single": [
+      {
+        "id": "single-差-0",
+        "target": "差",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "single-羞-1",
+        "target": "羞",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "single-着-2",
+        "target": "着",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "single-姜-3",
+        "target": "姜",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "single-恙-4",
+        "target": "恙",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "single-善-5",
+        "target": "善",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "single-杏-6",
+        "target": "杏",
+        "inputs": [
+          [
+            "木",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "single-呆-7",
+        "target": "呆",
+        "inputs": [
+          [
+            "口",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "single-吞-8",
+        "target": "吞",
+        "inputs": [
+          [
+            "天",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "single-吴-9",
+        "target": "吴",
+        "inputs": [
+          [
+            "口",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "single-忘-10",
+        "target": "忘",
+        "inputs": [
+          [
+            "亡",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "single-志-11",
+        "target": "志",
+        "inputs": [
+          [
+            "士",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "single-思-12",
+        "target": "思",
+        "inputs": [
+          [
+            "田",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "single-忠-13",
+        "target": "忠",
+        "inputs": [
+          [
+            "中",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "single-休-14",
+        "target": "休",
+        "inputs": [
+          [
+            "人",
+            "left"
+          ]
+        ]
+      },
+      {
+        "id": "single-体-15",
+        "target": "体",
+        "inputs": [
+          [
+            "人",
+            "left"
+          ]
+        ]
+      },
+      {
+        "id": "single-沐-16",
+        "target": "沐",
+        "inputs": [
+          [
+            "水",
+            "left"
+          ]
+        ]
+      },
+      {
+        "id": "single-村-17",
+        "target": "村",
+        "inputs": [
+          [
+            "木",
+            "left"
+          ]
+        ]
+      }
+    ],
+    "multiple": [
+      {
+        "id": "multiple-差-0",
+        "target": "差",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "工",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-羞-1",
+        "target": "羞",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "丑",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-着-2",
+        "target": "着",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-姜-3",
+        "target": "姜",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "女",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-恙-4",
+        "target": "恙",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-善-5",
+        "target": "善",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "口",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-杏-6",
+        "target": "杏",
+        "inputs": [
+          [
+            "木",
+            "top"
+          ],
+          [
+            "口",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-呆-7",
+        "target": "呆",
+        "inputs": [
+          [
+            "口",
+            "top"
+          ],
+          [
+            "木",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-吞-8",
+        "target": "吞",
+        "inputs": [
+          [
+            "天",
+            "top"
+          ],
+          [
+            "口",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-吴-9",
+        "target": "吴",
+        "inputs": [
+          [
+            "口",
+            "top"
+          ],
+          [
+            "天",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-忘-10",
+        "target": "忘",
+        "inputs": [
+          [
+            "亡",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-志-11",
+        "target": "志",
+        "inputs": [
+          [
+            "士",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-思-12",
+        "target": "思",
+        "inputs": [
+          [
+            "田",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-忠-13",
+        "target": "忠",
+        "inputs": [
+          [
+            "中",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-休-14",
+        "target": "休",
+        "inputs": [
+          [
+            "人",
+            "left"
+          ],
+          [
+            "木",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-体-15",
+        "target": "体",
+        "inputs": [
+          [
+            "人",
+            "left"
+          ],
+          [
+            "本",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-沐-16",
+        "target": "沐",
+        "inputs": [
+          [
+            "水",
+            "left"
+          ],
+          [
+            "木",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "multiple-村-17",
+        "target": "村",
+        "inputs": [
+          [
+            "木",
+            "left"
+          ],
+          [
+            "寸",
+            "right"
+          ]
+        ]
+      }
+    ],
+    "misleading": [
+      {
+        "id": "misleading-差-0",
+        "target": "差",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "工",
+            "bottom"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-羞-1",
+        "target": "羞",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "丑",
+            "bottom"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-着-2",
+        "target": "着",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "目",
+            "bottom"
+          ],
+          [
+            "木",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-姜-3",
+        "target": "姜",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "女",
+            "bottom"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-恙-4",
+        "target": "恙",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-善-5",
+        "target": "善",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "口",
+            "bottom"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-杏-6",
+        "target": "杏",
+        "inputs": [
+          [
+            "木",
+            "top"
+          ],
+          [
+            "口",
+            "bottom"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-呆-7",
+        "target": "呆",
+        "inputs": [
+          [
+            "口",
+            "top"
+          ],
+          [
+            "木",
+            "bottom"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-吞-8",
+        "target": "吞",
+        "inputs": [
+          [
+            "天",
+            "top"
+          ],
+          [
+            "口",
+            "bottom"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-吴-9",
+        "target": "吴",
+        "inputs": [
+          [
+            "口",
+            "top"
+          ],
+          [
+            "天",
+            "bottom"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-忘-10",
+        "target": "忘",
+        "inputs": [
+          [
+            "亡",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-志-11",
+        "target": "志",
+        "inputs": [
+          [
+            "士",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-思-12",
+        "target": "思",
+        "inputs": [
+          [
+            "田",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-忠-13",
+        "target": "忠",
+        "inputs": [
+          [
+            "中",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-休-14",
+        "target": "休",
+        "inputs": [
+          [
+            "人",
+            "left"
+          ],
+          [
+            "木",
+            "right"
+          ],
+          [
+            "目",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-体-15",
+        "target": "体",
+        "inputs": [
+          [
+            "人",
+            "left"
+          ],
+          [
+            "本",
+            "right"
+          ],
+          [
+            "目",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-沐-16",
+        "target": "沐",
+        "inputs": [
+          [
+            "水",
+            "left"
+          ],
+          [
+            "木",
+            "right"
+          ],
+          [
+            "目",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "misleading-村-17",
+        "target": "村",
+        "inputs": [
+          [
+            "木",
+            "left"
+          ],
+          [
+            "寸",
+            "right"
+          ],
+          [
+            "目",
+            "right"
+          ]
+        ]
+      }
+    ],
+    "reversed": [
+      {
+        "id": "reversed-差-0",
+        "target": "差",
+        "inputs": [
+          [
+            "羊",
+            "bottom"
+          ],
+          [
+            "工",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-羞-1",
+        "target": "羞",
+        "inputs": [
+          [
+            "羊",
+            "bottom"
+          ],
+          [
+            "丑",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-着-2",
+        "target": "着",
+        "inputs": [
+          [
+            "羊",
+            "bottom"
+          ],
+          [
+            "目",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-姜-3",
+        "target": "姜",
+        "inputs": [
+          [
+            "羊",
+            "bottom"
+          ],
+          [
+            "女",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-恙-4",
+        "target": "恙",
+        "inputs": [
+          [
+            "羊",
+            "bottom"
+          ],
+          [
+            "心",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-善-5",
+        "target": "善",
+        "inputs": [
+          [
+            "羊",
+            "bottom"
+          ],
+          [
+            "口",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-杏-6",
+        "target": "杏",
+        "inputs": [
+          [
+            "木",
+            "bottom"
+          ],
+          [
+            "口",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-呆-7",
+        "target": "呆",
+        "inputs": [
+          [
+            "口",
+            "bottom"
+          ],
+          [
+            "木",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-吞-8",
+        "target": "吞",
+        "inputs": [
+          [
+            "天",
+            "bottom"
+          ],
+          [
+            "口",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-吴-9",
+        "target": "吴",
+        "inputs": [
+          [
+            "口",
+            "bottom"
+          ],
+          [
+            "天",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-忘-10",
+        "target": "忘",
+        "inputs": [
+          [
+            "亡",
+            "bottom"
+          ],
+          [
+            "心",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-志-11",
+        "target": "志",
+        "inputs": [
+          [
+            "士",
+            "bottom"
+          ],
+          [
+            "心",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-思-12",
+        "target": "思",
+        "inputs": [
+          [
+            "田",
+            "bottom"
+          ],
+          [
+            "心",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-忠-13",
+        "target": "忠",
+        "inputs": [
+          [
+            "中",
+            "bottom"
+          ],
+          [
+            "心",
+            "top"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-休-14",
+        "target": "休",
+        "inputs": [
+          [
+            "人",
+            "right"
+          ],
+          [
+            "木",
+            "left"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-体-15",
+        "target": "体",
+        "inputs": [
+          [
+            "人",
+            "right"
+          ],
+          [
+            "本",
+            "left"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-沐-16",
+        "target": "沐",
+        "inputs": [
+          [
+            "水",
+            "right"
+          ],
+          [
+            "木",
+            "left"
+          ]
+        ]
+      },
+      {
+        "id": "reversed-村-17",
+        "target": "村",
+        "inputs": [
+          [
+            "木",
+            "right"
+          ],
+          [
+            "寸",
+            "left"
+          ]
+        ]
+      }
+    ],
+    "unseen_edge": [
+      {
+        "id": "unseen_edge-差-0",
+        "target": "差",
+        "inputs": [
+          [
+            "美",
+            "top"
+          ],
+          [
+            "工",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-羞-1",
+        "target": "羞",
+        "inputs": [
+          [
+            "美",
+            "top"
+          ],
+          [
+            "丑",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-着-2",
+        "target": "着",
+        "inputs": [
+          [
+            "美",
+            "top"
+          ],
+          [
+            "目",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-姜-3",
+        "target": "姜",
+        "inputs": [
+          [
+            "美",
+            "top"
+          ],
+          [
+            "女",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-恙-4",
+        "target": "恙",
+        "inputs": [
+          [
+            "美",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-善-5",
+        "target": "善",
+        "inputs": [
+          [
+            "美",
+            "top"
+          ],
+          [
+            "口",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-杏-6",
+        "target": "杏",
+        "inputs": [
+          [
+            "本",
+            "top"
+          ],
+          [
+            "口",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-呆-7",
+        "target": "呆",
+        "inputs": [
+          [
+            "日",
+            "top"
+          ],
+          [
+            "木",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-吞-8",
+        "target": "吞",
+        "inputs": [
+          [
+            "夫",
+            "top"
+          ],
+          [
+            "口",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-吴-9",
+        "target": "吴",
+        "inputs": [
+          [
+            "日",
+            "top"
+          ],
+          [
+            "天",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-忘-10",
+        "target": "忘",
+        "inputs": [
+          [
+            "方",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-志-11",
+        "target": "志",
+        "inputs": [
+          [
+            "土",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-思-12",
+        "target": "思",
+        "inputs": [
+          [
+            "由",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-忠-13",
+        "target": "忠",
+        "inputs": [
+          [
+            "申",
+            "top"
+          ],
+          [
+            "心",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-休-14",
+        "target": "休",
+        "inputs": [
+          [
+            "入",
+            "left"
+          ],
+          [
+            "木",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-体-15",
+        "target": "体",
+        "inputs": [
+          [
+            "入",
+            "left"
+          ],
+          [
+            "本",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-沐-16",
+        "target": "沐",
+        "inputs": [
+          [
+            "小",
+            "left"
+          ],
+          [
+            "木",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_edge-村-17",
+        "target": "村",
+        "inputs": [
+          [
+            "本",
+            "left"
+          ],
+          [
+            "寸",
+            "right"
+          ]
+        ]
+      }
+    ],
+    "unseen_combination": [
+      {
+        "id": "unseen_combination-差-0",
+        "target": "差",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "土",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-羞-1",
+        "target": "羞",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "田",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-着-2",
+        "target": "着",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "日",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-姜-3",
+        "target": "姜",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "文",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-恙-4",
+        "target": "恙",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "必",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-善-5",
+        "target": "善",
+        "inputs": [
+          [
+            "羊",
+            "top"
+          ],
+          [
+            "日",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-杏-6",
+        "target": "杏",
+        "inputs": [
+          [
+            "木",
+            "top"
+          ],
+          [
+            "日",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-呆-7",
+        "target": "呆",
+        "inputs": [
+          [
+            "口",
+            "top"
+          ],
+          [
+            "本",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-吞-8",
+        "target": "吞",
+        "inputs": [
+          [
+            "天",
+            "top"
+          ],
+          [
+            "日",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-吴-9",
+        "target": "吴",
+        "inputs": [
+          [
+            "口",
+            "top"
+          ],
+          [
+            "夫",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-忘-10",
+        "target": "忘",
+        "inputs": [
+          [
+            "亡",
+            "top"
+          ],
+          [
+            "必",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-志-11",
+        "target": "志",
+        "inputs": [
+          [
+            "士",
+            "top"
+          ],
+          [
+            "必",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-思-12",
+        "target": "思",
+        "inputs": [
+          [
+            "田",
+            "top"
+          ],
+          [
+            "必",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-忠-13",
+        "target": "忠",
+        "inputs": [
+          [
+            "中",
+            "top"
+          ],
+          [
+            "必",
+            "bottom"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-沐-16",
+        "target": "沐",
+        "inputs": [
+          [
+            "水",
+            "left"
+          ],
+          [
+            "本",
+            "right"
+          ]
+        ]
+      },
+      {
+        "id": "unseen_combination-村-17",
+        "target": "村",
+        "inputs": [
+          [
+            "木",
+            "left"
+          ],
+          [
+            "才",
+            "right"
+          ]
+        ]
+      }
+    ]
+  },
+  "glyphs": [
+    "丑",
+    "中",
+    "亡",
+    "人",
+    "什",
+    "仁",
+    "付",
+    "件",
+    "休",
+    "住",
+    "体",
+    "入",
+    "冒",
+    "加",
+    "口",
+    "另",
+    "合",
+    "吉",
+    "吕",
+    "吞",
+    "含",
+    "吴",
+    "呂",
+    "呆",
+    "告",
+    "品",
+    "善",
+    "土",
+    "士",
+    "天",
+    "夫",
+    "女",
+    "姜",
+    "宋",
+    "寸",
+    "小",
+    "工",
+    "差",
+    "心",
+    "必",
+    "忍",
+    "忐",
+    "忑",
+    "志",
+    "忘",
+    "忠",
+    "念",
+    "怒",
+    "思",
+    "恙",
+    "息",
+    "悠",
+    "患",
+    "您",
+    "才",
+    "文",
+    "方",
+    "日",
+    "昌",
+    "木",
+    "未",
+    "末",
+    "本",
+    "术",
+    "朱",
+    "李",
+    "杏",
+    "材",
+    "村",
+    "杜",
+    "杠",
+    "来",
+    "杰",
+    "林",
+    "森",
+    "水",
+    "沐",
+    "火",
+    "田",
+    "由",
+    "申",
+    "目",
+    "相",
+    "着",
+    "禾",
+    "箱",
+    "米",
+    "羊",
+    "美",
+    "羔",
+    "羞",
+    "胃",
+    "舍",
+    "苗",
+    "苜",
+    "苦"
+  ],
+  "fonts": [
+    {
+      "name": "NotoSansSC-VF.ttf",
+      "sha256": "763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a"
+    },
+    {
+      "name": "simhei.ttf",
+      "sha256": "9b1959db3b3abeb7efdaec26edf7dfe871a6039de8d614af7248575207be629e"
+    },
+    {
+      "name": "NotoSerifSC-VF.ttf",
+      "sha256": "a4aed9985a5916fbf6690456f8732a9fccd517938e353165d4142b4f11a39280"
+    }
+  ],
+  "data_sha256": "996090617a248660487482151da58f9f00448d5df1ae8c016bfeb89c174842f0",
+  "config": {
+    "epochs": 100,
+    "seeds": [
+      7,
+      19,
+      43
+    ],
+    "negative_count": 12,
+    "hard_fraction": 0.5,
+    "learning_rate": 0.003,
+    "temperature": 0.1,
+    "checkpoint": "fixed final epoch; no test-driven selection"
+  },
+  "environment": {
+    "python": "3.14.0",
+    "torch": "2.14.0+cpu",
+    "numpy": "2.5.2",
+    "pillow": "12.3.0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "threads": 2
+  },
+  "elapsed_seconds": 82.58097680000355,
+  "replay_verified": "All 12 models: identical epoch histories and final base-query scores, ranks and complete candidate ordering on same environment."
+}
