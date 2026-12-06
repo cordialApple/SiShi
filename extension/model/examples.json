@@ -1,0 +1,56 @@
+[
+  {
+    "label": "村 village: 木 left + 寸 right",
+    "clues": [
+      {"glyph": "木", "position": "left"},
+      {"glyph": "寸", "position": "right"}
+    ],
+    "expected": "村",
+    "note": "held-out family; 木 and 寸 are the real components"
+  },
+  {
+    "label": "妈 mom: 女 left + 码 right",
+    "clues": [
+      {"glyph": "女", "position": "left"},
+      {"glyph": "码", "position": "right"}
+    ],
+    "expected": "妈",
+    "note": "held-out family; proxy 码 only shares the 马 on its right"
+  },
+  {
+    "label": "情 feeling: 恒 left + 青 right",
+    "clues": [
+      {"glyph": "恒", "position": "left"},
+      {"glyph": "青", "position": "right"}
+    ],
+    "expected": "情",
+    "note": "held-out family; proxy 恒 stands in for 忄, which is hard to type alone"
+  },
+  {
+    "label": "眼 eye: 目 left + 根 right",
+    "clues": [
+      {"glyph": "目", "position": "left"},
+      {"glyph": "根", "position": "right"}
+    ],
+    "expected": "眼",
+    "note": "held-out family; proxy 根 only shares the 艮 on its right"
+  },
+  {
+    "label": "泉 spring: 白 top + 泵 bottom",
+    "clues": [
+      {"glyph": "白", "position": "top"},
+      {"glyph": "泵", "position": "bottom"}
+    ],
+    "expected": "泉",
+    "note": "held-out target; proxy 泵 only shares the 水 at its bottom"
+  },
+  {
+    "label": "震 quake: 雨 top + 辰 bottom",
+    "clues": [
+      {"glyph": "雨", "position": "top"},
+      {"glyph": "辰", "position": "bottom"}
+    ],
+    "expected": "震",
+    "note": "held-out target; 雨 and 辰 are the real components"
+  }
+]

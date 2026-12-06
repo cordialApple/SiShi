@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SiShi 似识 · find a character by how it looks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="offlineBanner" class="banner" role="alert" hidden>
+    <span>Model files failed to load,</span>
+    <button type="button" id="retryHealth" class="banner-button">retry</button>
+  </div>
+
+  <header class="site-header">
+    <h1><span class="brand-latin">SiShi</span> <span class="brand-han" lang="zh-Hans">似识</span></h1>
+    <p class="pitch">Find a Han character you can't type by describing what it looks like.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="builderHeading">
+      <h2 id="builderHeading">Describe the character</h2>
+      <p class="hint">Type a character you <em>can</em> type, then pick where it appears inside the one you're looking for.</p>
+
+      <form id="searchForm" novalidate>
+        <ol id="clueList" class="clue-list"></ol>
+        <div class="form-actions">
+          <button type="button" id="addClue" class="secondary">+ Add clue</button>
+          <button type="submit" id="searchButton" class="primary">
+            <span class="button-label">Search</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="examplesBlock" class="examples" hidden>
+        <h3 id="examplesHeading">Try an example</h3>
+        <div id="exampleChips" class="chips" role="group" aria-labelledby="examplesHeading"></div>
+      </div>
+    </section>
+
+    <div id="errorBox" class="error" role="alert" hidden></div>
+
+    <section class="results-section" aria-labelledby="resultsHeading" aria-busy="false" id="resultsSection">
+      <div class="results-header">
+        <h2 id="resultsHeading">Results</h2>
+        <p id="resultsMeta" class="results-meta" aria-live="polite"></p>
+      </div>
+      <p id="resultsEmpty" class="empty">Results appear here. Click a card to copy the character.</p>
+      <ol id="results" class="results-grid"></ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span id="modelInfo">Connecting to model…</span>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <span>CSC 4343 deep learning project</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <template id="clueTemplate">
+    <li class="clue-row">
+      <div class="clue-glyph-field">
+        <label class="clue-label">Clue <span class="clue-number"></span></label>
+        <input class="glyph-input" type="text" inputmode="text" autocomplete="off"
+               autocapitalize="off" spellcheck="false" lang="zh-Hans" placeholder="木">
+      </div>
+      <div class="position-field">
+        <span class="position-label">appears at the</span>
+        <div class="position-group" role="group"></div>
+      </div>
+      <button type="button" class="remove-clue" aria-label="Remove clue">×</button>
+    </li>
+  </template>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
