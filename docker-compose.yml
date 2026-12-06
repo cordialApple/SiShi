@@ -1,0 +1,6 @@
+services:
+  sishi:
+    build: .
+    image: sishi:demo
+    ports:
+      - "8000:8000"
