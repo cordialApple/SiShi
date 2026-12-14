@@ -1,0 +1,56 @@
+[
+  {
+    "label": "找「村」",
+    "clues": [
+      {"glyph": "木", "position": "left"},
+      {"glyph": "寸", "position": "right"}
+    ],
+    "expected": "村",
+    "note": "木和寸就是它的真实部件"
+  },
+  {
+    "label": "找「妈」",
+    "clues": [
+      {"glyph": "女", "position": "left"},
+      {"glyph": "码", "position": "right"}
+    ],
+    "expected": "妈",
+    "note": "只取「码」右边的「马」"
+  },
+  {
+    "label": "找「情」",
+    "clues": [
+      {"glyph": "恒", "position": "left"},
+      {"glyph": "青", "position": "right"}
+    ],
+    "expected": "情",
+    "note": "用「恒」代替不好单独打出的「忄」"
+  },
+  {
+    "label": "找「眼」",
+    "clues": [
+      {"glyph": "目", "position": "left"},
+      {"glyph": "根", "position": "right"}
+    ],
+    "expected": "眼",
+    "note": "只取「根」右边的「艮」"
+  },
+  {
+    "label": "找「泉」",
+    "clues": [
+      {"glyph": "白", "position": "top"},
+      {"glyph": "泵", "position": "bottom"}
+    ],
+    "expected": "泉",
+    "note": "只取「泵」下面的「水」"
+  },
+  {
+    "label": "找「震」",
+    "clues": [
+      {"glyph": "雨", "position": "top"},
+      {"glyph": "辰", "position": "bottom"}
+    ],
+    "expected": "震",
+    "note": "雨和辰就是它的真实部件"
+  }
+]

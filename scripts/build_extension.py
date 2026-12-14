@@ -93,9 +93,6 @@ def writeFrontend() -> None:
         '<script src="app.js"></script>',
         '<script src="engine.js"></script>\n  <script src="app.js"></script>',
     )
-    page = page.replace(
-        "Backend unreachable. Start the server, then", "Model files failed to load,"
-    )
     (EXTENSION_DIR / "panel.html").write_text(page, encoding="utf-8")
 
 

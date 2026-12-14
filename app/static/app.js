@@ -3,6 +3,7 @@
 const POSITIONS = ["top", "bottom", "left", "right"];
 const MAX_CLUES = 4;
 const RESULT_COUNT = 10;
+const POSITION_NAMES = { top: "上", bottom: "下", left: "左", right: "右" };
 const FRAME_RECT = { x: 3, y: 3, width: 22, height: 22, rx: 2 };
 const REGION_RECTS = {
   top: { x: 3, y: 3, width: 22, height: 11 },
@@ -11,6 +12,11 @@ const REGION_RECTS = {
   right: { x: 14, y: 3, width: 11, height: 22 },
 };
 const SVG_NS = "http://www.w3.org/2000/svg";
+const LAYOUT_NAMES = {
+  "⿰": "左右", "⿱": "上下", "⿲": "左中右", "⿳": "上中下", "⿴": "全包围", "⿵": "上三包围",
+  "⿶": "下三包围", "⿷": "左三包围", "⿸": "左上包围", "⿹": "右上包围", "⿺": "左下包围", "⿻": "镶嵌",
+};
+const LAYOUT_MARKS = /[\u2FF0-\u2FFB]/gu;
 
 const elements = {
   form: document.getElementById("searchForm"),
@@ -22,6 +28,7 @@ const elements = {
   exampleChips: document.getElementById("exampleChips"),
   errorBox: document.getElementById("errorBox"),
   resultsSection: document.getElementById("resultsSection"),
+  resultsHeading: document.getElementById("resultsHeading"),
   resultsMeta: document.getElementById("resultsMeta"),
   resultsEmpty: document.getElementById("resultsEmpty"),
   results: document.getElementById("results"),
@@ -63,6 +70,14 @@ function glyphInputs() {
   return elements.clueList.querySelectorAll(".glyph-input");
 }
 
+function formatDecomposition(ids) {
+  const layout = LAYOUT_NAMES[ids?.[0]];
+  if (!layout) {
+    return ids || "";
+  }
+  return `${layout}：${Array.from(ids.slice(1).replace(LAYOUT_MARKS, "")).join(" · ")}`;
+}
+
 function createSvgRect(attributes, className) {
   const rect = document.createElementNS(SVG_NS, "rect");
   for (const [key, value] of Object.entries(attributes)) {
@@ -96,8 +111,8 @@ function buildClueRow(clue, index) {
   row.querySelector(".clue-number").textContent = String(index + 1);
   input.id = inputId;
   input.value = clue.glyph;
-  group.setAttribute("aria-label", `Position of clue ${index + 1}`);
-  removeButton.setAttribute("aria-label", `Remove clue ${index + 1}`);
+  group.setAttribute("aria-label", `线索 ${index + 1} 的位置`);
+  removeButton.setAttribute("aria-label", `删除线索 ${index + 1}`);
   removeButton.disabled = state.clues.length <= 1;
 
   bindGlyphInput(input, clue);
@@ -109,7 +124,7 @@ function buildClueRow(clue, index) {
     button.dataset.position = position;
     button.setAttribute("aria-pressed", String(clue.position === position));
     const text = document.createElement("span");
-    text.textContent = position;
+    text.textContent = POSITION_NAMES[position];
     button.append(buildRegionIcon(position), text);
     button.addEventListener("click", () => {
       clue.position = position;
@@ -194,34 +209,32 @@ function setSearching(searching) {
   elements.searchButton.disabled = searching;
   elements.searchButton.classList.toggle("loading", searching);
   elements.searchButton.querySelector(".button-label").textContent =
-    searching ? "Searching…" : "Search";
+    searching ? "查找中…" : "查找";
   elements.resultsSection.setAttribute("aria-busy", String(searching));
 }
 
 function formatDetail(detail) {
-  if (typeof detail === "string") {
-    return detail;
+  const unrenderable = /Cannot render '(.+)'/.exec(typeof detail === "string" ? detail : "");
+  if (unrenderable) {
+    return `模型不认识「${unrenderable[1]}」，换一个字试试。`;
   }
-  if (Array.isArray(detail)) {
-    return detail.map((item) => item?.msg ?? JSON.stringify(item)).join("; ");
-  }
-  return "Request was rejected by the server.";
+  return "这次查询无法处理，请检查线索。";
 }
 
 function formatLatency(latencyMs) {
   if (latencyMs < 1) {
-    return "under 1 ms";
+    return "不到 1 毫秒";
   }
   if (latencyMs < 10) {
-    return `${latencyMs.toFixed(1)} ms`;
+    return `${latencyMs.toFixed(1)} 毫秒`;
   }
-  return `${Math.round(latencyMs)} ms`;
+  return `${Math.round(latencyMs)} 毫秒`;
 }
 
 function describeModel(model) {
   const seed = /seed(\d+)/.exec(model ?? "");
-  const kind = (model ?? "").startsWith("cnn") ? "CNN glyph retriever" : model;
-  return seed ? `${kind} · seed ${seed[1]}` : kind;
+  const kind = (model ?? "").startsWith("cnn") ? "卷积神经网络字形检索" : model;
+  return seed ? `${kind} · 种子 ${seed[1]}` : kind;
 }
 
 function collectClues() {
@@ -249,7 +262,7 @@ async function runSearch() {
   clearError();
   const clues = collectClues();
   if (!clues) {
-    showError("Every clue needs one character. Fill in or remove the empty clue.");
+    showError("每条线索都要填一个字。请补上或删掉空的线索。");
     return;
   }
   setSearching(true);
@@ -261,14 +274,15 @@ async function runSearch() {
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
-      showError(formatDetail(payload.detail) || `Search failed (HTTP ${response.status}).`);
+      showError(formatDetail(payload.detail));
       return;
     }
     setOffline(false);
     renderResults(payload);
+    revealResults();
   } catch {
     setOffline(true);
-    showError("Could not reach the server.");
+    showError("连不上模型。");
   } finally {
     setSearching(false);
   }
@@ -285,16 +299,13 @@ function buildResultCard(result) {
   const pinyin = (result.pinyin ?? []).join(", ");
   card.setAttribute(
     "aria-label",
-    `Rank ${result.rank}: ${result.char}${pinyin ? `, ${pinyin}` : ""}. Click to copy.`,
+    `第 ${result.rank} 名：${result.char}${pinyin ? `，${pinyin}` : ""}。点击复制。`,
   );
 
   const glyph = createSpan("glyph", result.char);
   glyph.lang = "zh-Hans";
 
-  const definition = createSpan("definition", result.definition || "No definition available");
-  definition.title = result.definition ?? "";
-
-  const decomposition = createSpan("decomposition", result.decomposition || "");
+  const decomposition = createSpan("decomposition", formatDecomposition(result.decomposition));
   decomposition.lang = "zh-Hans";
 
   const score = Number(result.score) || 0;
@@ -309,12 +320,11 @@ function buildResultCard(result) {
     createSpan("rank", `#${result.rank}`),
     glyph,
     createSpan("pinyin", pinyin || "—"),
-    definition,
     decomposition,
     scoreRow,
   );
   if (isExpected) {
-    card.append(createSpan("expected-badge", "target"));
+    card.append(createSpan("expected-badge", "目标"));
   }
   card.addEventListener("click", () => copyCharacter(result.char));
   item.append(card);
@@ -326,11 +336,22 @@ function renderResults(payload) {
   elements.results.replaceChildren(...results.map(buildResultCard));
   elements.resultsEmpty.hidden = results.length > 0;
   if (!results.length) {
-    elements.resultsEmpty.textContent = "No matches.";
+    elements.resultsEmpty.textContent = "没有找到。";
   }
-  const count = Number(payload.candidate_count ?? 0).toLocaleString("en-US");
+  const count = Number(payload.candidate_count ?? 0).toLocaleString("zh-CN");
   const latency = formatLatency(Number(payload.latency_ms ?? 0));
-  elements.resultsMeta.textContent = `Ranked ${count} characters in ${latency}`;
+  elements.resultsMeta.textContent = `比对了 ${count} 个字，用时 ${latency}`;
+}
+
+function revealResults() {
+  const heading = elements.resultsHeading;
+  const top = heading.getBoundingClientRect().top;
+  if (top >= 0 && top < window.innerHeight * 0.6) {
+    return;
+  }
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  heading.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  heading.focus({ preventScroll: true });
 }
 
 async function copyCharacter(char) {
@@ -340,9 +361,9 @@ async function copyCharacter(char) {
     } else {
       copyWithTextarea(char);
     }
-    showToast(`Copied ${char}`);
+    showToast(`已复制「${char}」`);
   } catch {
-    showToast(`Copy failed. Character: ${char}`);
+    showToast(`复制失败，这个字是「${char}」`);
   }
 }
 
@@ -378,7 +399,7 @@ function buildExampleChip(example) {
   chip.type = "button";
   chip.className = "chip";
   const clueText = (example.clues ?? [])
-    .map((clue) => `${clue.glyph} ${clue.position}`)
+    .map((clue) => `${clue.glyph}在${POSITION_NAMES[clue.position] ?? clue.position}`)
     .join(" + ");
   chip.append(createSpan("chip-label", example.label || clueText));
   if (example.label && clueText) {
@@ -386,8 +407,8 @@ function buildExampleChip(example) {
     detail.lang = "zh-Hans";
     chip.append(detail);
   }
-  const titleParts = [example.expected && `Expected ${example.expected}`, example.note];
-  chip.title = titleParts.filter(Boolean).join(". ");
+  const titleParts = [example.expected && `目标：${example.expected}`, example.note];
+  chip.title = titleParts.filter(Boolean).join("。");
   chip.addEventListener("click", () => applyExample(example));
   return chip;
 }
@@ -416,12 +437,12 @@ async function checkHealth() {
       throw new Error(`HTTP ${response.status}`);
     }
     const health = await response.json();
-    const count = Number(health.candidates ?? 0).toLocaleString("en-US");
-    elements.modelInfo.textContent = `${describeModel(health.model)} · ${count} candidates`;
+    const count = Number(health.candidates ?? 0).toLocaleString("zh-CN");
+    elements.modelInfo.textContent = `${describeModel(health.model)} · ${count} 个候选字`;
     setOffline(false);
     return true;
   } catch {
-    elements.modelInfo.textContent = "Model offline";
+    elements.modelInfo.textContent = "模型未连接";
     setOffline(true);
     return false;
   }
@@ -434,6 +455,9 @@ async function connect() {
 }
 
 async function initialize() {
+  for (const slot of document.querySelectorAll(".eq-icon")) {
+    slot.replaceWith(buildRegionIcon(slot.dataset.position));
+  }
   renderClues();
   elements.addClue.addEventListener("click", addClue);
   elements.form.addEventListener("submit", (event) => {
