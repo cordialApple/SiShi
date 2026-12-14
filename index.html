@@ -4,6 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>似识 SiShi · 照着样子找字</title>
+  <meta name="description" content="想得起样子，想不起字？用长得像的字说出它的部件和位置，就能找到它。">
+  <meta name="theme-color" content="#f7f3ea">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cordialapple.github.io/SiShi/">
+  <meta property="og:title" content="似识 SiShi · 照着样子找字">
+  <meta property="og:description" content="想得起样子，想不起字？用长得像的字说出它的部件和位置，就能找到它。">
+  <meta property="og:image" content="https://cordialapple.github.io/SiShi/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="恒在左 + 青在右 → 情">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icons/icon32.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -16,6 +27,13 @@
   <header class="site-header">
     <h1><span class="brand-han">似识</span> <span class="brand-latin" lang="en">SiShi</span></h1>
     <p class="pitch">想得起样子，想不起字？说说它长什么样，就能找到它。</p>
+    <figure class="equation" role="img" aria-label="例子：恒在左，青在右，找到情。">
+      <span class="eq-term"><span class="eq-glyph">恒</span><span class="eq-icon" data-position="left"></span></span>
+      <span class="eq-op" aria-hidden="true">+</span>
+      <span class="eq-term"><span class="eq-glyph">青</span><span class="eq-icon" data-position="right"></span></span>
+      <span class="eq-op" aria-hidden="true">→</span>
+      <span class="eq-term eq-result"><span class="eq-glyph">情</span></span>
+    </figure>
   </header>
 
   <main>
@@ -43,7 +61,7 @@
 
     <section class="results-section" aria-labelledby="resultsHeading" aria-busy="false" id="resultsSection">
       <div class="results-header">
-        <h2 id="resultsHeading">结果</h2>
+        <h2 id="resultsHeading" tabindex="-1">结果</h2>
         <p id="resultsMeta" class="results-meta" aria-live="polite"></p>
       </div>
       <p id="resultsEmpty" class="empty">结果会显示在这里。点一下卡片就能复制这个字。</p>

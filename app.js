@@ -28,6 +28,7 @@ const elements = {
   exampleChips: document.getElementById("exampleChips"),
   errorBox: document.getElementById("errorBox"),
   resultsSection: document.getElementById("resultsSection"),
+  resultsHeading: document.getElementById("resultsHeading"),
   resultsMeta: document.getElementById("resultsMeta"),
   resultsEmpty: document.getElementById("resultsEmpty"),
   results: document.getElementById("results"),
@@ -278,6 +279,7 @@ async function runSearch() {
     }
     setOffline(false);
     renderResults(payload);
+    revealResults();
   } catch {
     setOffline(true);
     showError("连不上模型。");
@@ -339,6 +341,17 @@ function renderResults(payload) {
   const count = Number(payload.candidate_count ?? 0).toLocaleString("zh-CN");
   const latency = formatLatency(Number(payload.latency_ms ?? 0));
   elements.resultsMeta.textContent = `比对了 ${count} 个字，用时 ${latency}`;
+}
+
+function revealResults() {
+  const heading = elements.resultsHeading;
+  const top = heading.getBoundingClientRect().top;
+  if (top >= 0 && top < window.innerHeight * 0.6) {
+    return;
+  }
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  heading.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  heading.focus({ preventScroll: true });
 }
 
 async function copyCharacter(char) {
@@ -442,6 +455,9 @@ async function connect() {
 }
 
 async function initialize() {
+  for (const slot of document.querySelectorAll(".eq-icon")) {
+    slot.replaceWith(buildRegionIcon(slot.dataset.position));
+  }
   renderClues();
   elements.addClue.addEventListener("click", addClue);
   elements.form.addEventListener("submit", (event) => {
