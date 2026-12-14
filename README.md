@@ -4,11 +4,12 @@ SiShi retrieves Han characters from typed visual proxies and spatial relations. 
 
 ## Demo
 
-**Live: <https://cordialapple.github.io/SiShi/>** (runs fully in browser, no server).
+**Live: <https://cordialapple.github.io/SiShi/>** (runs fully in the browser, no server).
 
-![SiShi demo: 木 left + 寸 right finds 村, then 恒 + 青 finds 情, then 雨 + 辰 finds 震](docs/demo/sishi_demo.gif)
+Can't recall a character? Describe it with characters you *can* type that look like its parts, and say where each part sits. Here 恒 on the left and 青 on the right find 情.
 
-Can't type a character? Type pieces you *can* type, say where each sits, get ranked matches.
+![SiShi finding 情 from clues 恒 (left) and 青 (right)](docs/demo/sishi_screenshot.png)
+
 Clues can be proxies: 恒 on the left stands in for 忄, 码 on the right stands in for 马.
 
 Try these (all held out of training, all rank #1):
@@ -21,6 +22,8 @@ Try these (all held out of training, all rank #1):
 | 眼 eye | 目 left + 根 right | 0.933 |
 | 泉 spring | 白 top + 泵 bottom | 0.904 |
 | 震 quake | 雨 top + 辰 bottom | 0.918 |
+
+![SiShi demo: 木 left + 寸 right finds 村, then 恒 + 青 finds 情, then 雨 + 辰 finds 震](docs/demo/sishi_demo.gif)
 
 Full walkthrough with narration: [sishi_demo.mp4](docs/demo/sishi_demo.mp4).
 Run it: [web app](#run-the-web-app) (Docker) or [Chrome extension](#chrome-extension-offline) (offline).
