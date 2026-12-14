@@ -4,6 +4,8 @@ SiShi retrieves Han characters from typed visual proxies and spatial relations. 
 
 ## Demo
 
+**Live: <https://cordialapple.github.io/SiShi/>** (runs fully in browser, no server).
+
 ![SiShi demo: 木 left + 寸 right finds 村, then 恒 + 青 finds 情, then 雨 + 辰 finds 震](docs/demo/sishi_demo.gif)
 
 Can't type a character? Type pieces you *can* type, say where each sits, get ranked matches.
