@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>似识 SiShi · 照着样子找字</title>
+  <meta name="description" content="想得起样子，想不起字？用长得像的字说出它的部件和位置，就能找到它。">
+  <meta name="theme-color" content="#f7f3ea">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cordialapple.github.io/SiShi/">
+  <meta property="og:title" content="似识 SiShi · 照着样子找字">
+  <meta property="og:description" content="想得起样子，想不起字？用长得像的字说出它的部件和位置，就能找到它。">
+  <meta property="og:image" content="https://cordialapple.github.io/SiShi/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="恒在左 + 青在右 → 情">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="offlineBanner" class="banner" role="alert" hidden>
+    <span>暂时连不上模型，</span>
+    <button type="button" id="retryHealth" class="banner-button">重试</button>
+  </div>
+
+  <header class="site-header">
+    <h1><span class="brand-han">似识</span> <span class="brand-latin" lang="en">SiShi</span></h1>
+    <p class="pitch">想得起样子，想不起字？说说它长什么样，就能找到它。</p>
+    <figure class="equation" role="img" aria-label="例子：恒在左，青在右，找到情。">
+      <span class="eq-term"><span class="eq-glyph">恒</span><span class="eq-icon" data-position="left"></span></span>
+      <span class="eq-op" aria-hidden="true">+</span>
+      <span class="eq-term"><span class="eq-glyph">青</span><span class="eq-icon" data-position="right"></span></span>
+      <span class="eq-op" aria-hidden="true">→</span>
+      <span class="eq-term eq-result"><span class="eq-glyph">情</span></span>
+    </figure>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="builderHeading">
+      <h2 id="builderHeading">描述这个字</h2>
+      <p class="hint">输入一个你<em>会</em>打的字，再选它出现在要找的字的哪个位置。</p>
+
+      <form id="searchForm" novalidate>
+        <ol id="clueList" class="clue-list"></ol>
+        <div class="form-actions">
+          <button type="button" id="addClue" class="secondary">＋ 添加线索</button>
+          <button type="submit" id="searchButton" class="primary">
+            <span class="button-label">查找</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="examplesBlock" class="examples" hidden>
+        <h3 id="examplesHeading">试试这些例子</h3>
+        <div id="exampleChips" class="chips" role="group" aria-labelledby="examplesHeading"></div>
+      </div>
+    </section>
+
+    <div id="errorBox" class="error" role="alert" hidden></div>
+
+    <section class="results-section" aria-labelledby="resultsHeading" aria-busy="false" id="resultsSection">
+      <div class="results-header">
+        <h2 id="resultsHeading" tabindex="-1">结果</h2>
+        <p id="resultsMeta" class="results-meta" aria-live="polite"></p>
+      </div>
+      <p id="resultsEmpty" class="empty">结果会显示在这里。点一下卡片就能复制这个字。</p>
+      <ol id="results" class="results-grid"></ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span id="modelInfo">正在加载模型…</span>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <span>CSC 4343 深度学习课程项目</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <template id="clueTemplate">
+    <li class="clue-row">
+      <div class="clue-glyph-field">
+        <label class="clue-label">线索 <span class="clue-number"></span></label>
+        <input class="glyph-input" type="text" inputmode="text" autocomplete="off"
+               autocapitalize="off" spellcheck="false" lang="zh-Hans" placeholder="木">
+      </div>
+      <div class="position-field">
+        <span class="position-label">在要找的字的</span>
+        <div class="position-group" role="group"></div>
+      </div>
+      <button type="button" class="remove-clue" aria-label="删除线索">×</button>
+    </li>
+  </template>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

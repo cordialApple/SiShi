@@ -1,0 +1,6 @@
+{
+ "model": "cnn-visual-seed19",
+ "glyph_count": 28045,
+ "feature_dim": 64,
+ "embedding_dim": 32
+}
