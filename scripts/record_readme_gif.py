@@ -52,8 +52,8 @@ def performDemo(page: Page, url: str) -> None:
     page.wait_for_timeout(900)
     scrollTo(page, "#resultsSection")
     page.wait_for_timeout(2600)
-    searchExample(page, "情 feeling", "情")
-    searchExample(page, "震 quake", "震")
+    searchExample(page, "找「情」", "情")
+    searchExample(page, "找「震」", "震")
 
 
 def encodeGif(video: Path, gif: Path, width: int, fps: int) -> None:
