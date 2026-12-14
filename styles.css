@@ -246,8 +246,9 @@ h3 {
   padding: 0;
 }
 
-.glyph-input::placeholder {
-  color: #cfc6b5;
+.glyph-input:placeholder-shown {
+  border-style: dashed;
+  background: transparent;
 }
 
 .glyph-input:focus {
@@ -319,6 +320,8 @@ h3 {
 .remove-clue {
   width: 2.4rem;
   height: 2.4rem;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 50%;
   border: 2px solid transparent;
   background: transparent;
@@ -558,12 +561,6 @@ h3 {
   border-radius: inherit;
 }
 
-.score-value {
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-soft);
-}
-
 .top-result {
   border-color: var(--seal);
   border-width: 3px;
@@ -674,6 +671,20 @@ h3 {
 
   .results-grid {
     grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  }
+
+  .chips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .chip {
+    padding: 0.45rem 0.6rem;
+  }
+
+  .chip-detail {
+    font-size: 0.72rem;
+    white-space: nowrap;
   }
 
   .top-result .glyph {
