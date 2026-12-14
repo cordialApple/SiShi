@@ -2,6 +2,14 @@
 
 SiShi retrieves Han characters from typed visual proxies and spatial relations. Typed characters are exact inputs, but may describe visually similar regions rather than canonical components.
 
+## Demo
+
+**Live: <https://cordialapple.github.io/SiShi/>** (runs fully in the browser, no server).
+
+Can't recall a character? Describe it with characters you *can* type that look like its parts, and say where each part sits. Here 恒 on the left and 青 on the right find 情.
+
+![SiShi finding 情 from clues 恒 (left) and 青 (right)](docs/demo/sishi_screenshot.png)
+
 ## Requirements
 
 - Python 3.12 through 3.14
