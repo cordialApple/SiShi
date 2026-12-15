@@ -231,12 +231,6 @@ function formatLatency(latencyMs) {
   return `${Math.round(latencyMs)} 毫秒`;
 }
 
-function describeModel(model) {
-  const seed = /seed(\d+)/.exec(model ?? "");
-  const kind = (model ?? "").startsWith("cnn") ? "卷积神经网络字形检索" : model;
-  return seed ? `${kind} · 种子 ${seed[1]}` : kind;
-}
-
 function collectClues() {
   const inputs = glyphInputs();
   let firstMissing = null;
@@ -314,7 +308,8 @@ function buildResultCard(result) {
   const bar = createSpan("score-bar");
   bar.append(fill);
   const scoreRow = createSpan("score-row");
-  scoreRow.append(bar, createSpan("score-value", score.toFixed(3)));
+  scoreRow.title = `相似度 ${score.toFixed(3)}`;
+  scoreRow.append(bar);
 
   card.append(
     createSpan("rank", `#${result.rank}`),
@@ -438,7 +433,8 @@ async function checkHealth() {
     }
     const health = await response.json();
     const count = Number(health.candidates ?? 0).toLocaleString("zh-CN");
-    elements.modelInfo.textContent = `${describeModel(health.model)} · ${count} 个候选字`;
+    elements.modelInfo.textContent = `收录 ${count} 个字`;
+    elements.modelInfo.title = health.model ?? "";
     setOffline(false);
     return true;
   } catch {
